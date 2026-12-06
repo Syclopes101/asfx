@@ -1,0 +1,15 @@
+{
+  "name": "asfx-terminal",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Trading terminal rebuild with a stricter accuracy engine: multi-source price cross-checks, tick-based signal grading, trade-through fills, spread/slippage modelling, ambiguous-candle bounds.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

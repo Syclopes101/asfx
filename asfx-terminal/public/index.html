@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d101a">
+<title>Market desk · ASFX Terminal</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#desk">Skip to market desk</a>
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="brand" href="#desk" aria-label="ASFX Terminal market desk"><img class="brandLogo" src="/logo-header.png" width="895" height="374" alt="ASFX"><span>Terminal</span></a>
+    <nav class="topnav" aria-label="Workspace"><a href="#desk">Market desk</a><a href="#activity">Activity</a><a href="/billing">Credits &amp; billing</a></nav>
+    <div class="top-actions">
+      <span class="clock"><span class="dot"></span> UTC <time id="clock">--:--:--</time></span>
+      <a class="billing-mobile" href="/billing">Billing</a>
+      <details id="accountMenu" class="account">
+        <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span id="accountLabel">Sign in</span><span aria-hidden="true">⌄</span></summary>
+        <div id="authBox" class="account-body"><strong>Desk access</strong><p class="muted small">Sign in to publish signals, log trades or save alerts. Browsing is open.</p>
+          <form id="authForm"><label>Email<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPass" type="password" autocomplete="current-password" minlength="8" required></label>
+            <div class="auth-buttons"><button id="loginBtn" type="submit" class="primary">Log in</button><button id="registerBtn" type="submit">Register</button></div>
+          </form><span id="authState" class="muted small" role="status"></span><button id="logoutBtn" type="button" hidden>Sign out</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<div class="demo-notice" role="note"><strong>Demo preview only.</strong> Payments are simulated and no live billing is enabled. Use a throwaway password; demo data may reset.</div>
+<main id="desk">
+  <div class="desk-head"><div><p class="eyebrow"><i></i> Research workspace</p><h1>Market desk<span>.</span></h1></div><p class="purpose">Chart prices, publish a signal and track what happens next.</p></div>
+  <div class="desk-grid">
+    <aside class="surface watchlist" aria-labelledby="watchHeading">
+      <div class="section-head"><h2 id="watchHeading">Watchlist</h2><span id="marketCount" class="count">—</span></div>
+      <nav id="symbolBar" aria-label="Choose instrument"></nav>
+    </aside>
+    <section class="surface chartCard" aria-labelledby="symTitle">
+      <div class="chartHead"><div><div class="overline" id="assetClass">Instrument</div><h2 id="symTitle">Loading market…</h2><span class="ticker-chip" id="symCode">—</span></div><div class="quoteBox"><div id="quotePrice" class="bigPrice">—</div><div id="quoteMeta" class="muted small">Waiting for quote</div></div></div>
+      <dl class="metrics"><div><dt>Day high</dt><dd id="dayHigh">—</dd></div><div><dt>Day low</dt><dd id="dayLow">—</dd></div><div><dt>Bid / ask spread</dt><dd id="quoteSpread">—</dd></div></dl>
+      <div class="chart-body"><div id="tfBar" aria-label="Choose timeframe"></div><div id="ohlcLegend" class="mono muted small">Waiting for candles…</div>
+        <div id="chartWrap"><canvas id="chart" role="img" aria-label="Candlestick price and volume chart" aria-describedby="ohlcLegend"></canvas><div id="chartBanner" class="banner hidden"></div></div>
+        <div class="chart-key"><span><i class="ema20"></i>EMA 20</span><span><i class="ema50"></i>EMA 50</span><span class="utc">Chart time · UTC</span></div>
+      </div>
+      <details class="feed" open><summary>Feed details</summary><div id="sourceBadge" class="badge">Connecting to source…</div><div id="gapNote" class="muted small"></div></details>
+    </section>
+    <aside class="tool-stack" aria-label="Research tools">
+      <section class="surface ticket" id="signalPanel">
+        <div class="section-head"><h2>Signal ticket</h2><span class="paper-tag">Paper</span></div>
+        <p class="sub">Record an idea, not a broker order.</p>
+        <form id="signalForm" class="pair-grid"><label>Direction<select id="sigDir"><option>BUY</option><option>SELL</option></select></label><label>Entry type<select id="sigType"><option value="limit">Limit</option><option value="stop">Stop</option><option value="market">Market</option></select></label>
+          <label>Entry price<input id="sigEntry" type="number" step="any" required></label><label>Stop loss<input id="sigStop" type="number" step="any" required></label>
+          <label>Target 1<input id="sigTp1" type="number" step="any"></label><label>Target 2<input id="sigTp2" type="number" step="any"></label>
+          <label class="wide">Expire after (hours)<input id="sigExp" type="number" step="any" min="0" placeholder="No expiry"></label>
+          <div id="rrBox" class="rr wide">Risk — · RR1 — · RR2 —</div><button type="submit" class="primary wide">Publish signal <span aria-hidden="true">↗</span></button>
+          <p id="signalMsg" class="status wide" role="status"></p>
+        </form>
+      </section>
+      <details class="surface risk" open><summary>Risk calculator</summary><div class="pair-grid"><label>Account (USD)<input id="rcAccount" type="number" min="0" value="1000"></label><label>Risk (%)<input id="rcRisk" type="number" min="0" max="100" value="1" step="0.1"></label><label class="wide">Stop distance (price units)<input id="rcStop" type="number" min="0" step="any" placeholder="e.g. 10.00"></label><output id="rcOut" class="wide">Enter a stop distance.</output><p class="muted small wide">Assumes a $1 P&amp;L change per unit for a 1-point move. Convert contract sizes and quote currencies separately.</p></div></details>
+    </aside>
+    <section class="surface activity" id="activity" aria-labelledby="activityHeading"><div class="section-head"><h2 id="activityHeading">Desk activity</h2></div>
+      <div class="tabs" role="tablist" aria-label="Activity view"><button role="tab" id="tabSignals" aria-controls="viewSignals" aria-selected="true">Signals</button><button role="tab" id="tabJournal" aria-controls="viewJournal" aria-selected="false" tabindex="-1">Trade journal</button><button role="tab" id="tabAlerts" aria-controls="viewAlerts" aria-selected="false" tabindex="-1">Price alerts</button></div>
+      <div class="tab-body" role="tabpanel" id="viewSignals" aria-labelledby="tabSignals"><div id="chainState" class="muted small"></div><div id="signalList"><p class="empty">Loading signal log…</p></div></div>
+      <div class="tab-body" role="tabpanel" id="viewJournal" aria-labelledby="tabJournal" hidden><div id="journalStats" class="muted small">Sign in to see your journal.</div><form id="tradeForm" class="inline-form"><label>Symbol<input id="trSymbol" list="instruments" required></label><label>Direction<select id="trDir"><option>BUY</option><option>SELL</option></select></label><label>Entry<input id="trEntry" type="number" step="any" required></label><label>Stop<input id="trStop" type="number" step="any"></label><label>Exit price<input id="trExit" type="number" step="any"></label><button type="submit">Log trade</button></form><p id="tradeMsg" class="status" role="status"></p><div id="tradeList"></div></div>
+      <div class="tab-body" role="tabpanel" id="viewAlerts" aria-labelledby="tabAlerts" hidden><p class="muted small">Thresholds are checked against the source quote. Triggered alerts appear here.</p><form id="alertForm" class="inline-form"><label>Symbol<input id="alSymbol" list="instruments" required></label><label>Trigger<select id="alDir"><option value="above">At or above</option><option value="below">At or below</option></select></label><label>Price<input id="alPrice" type="number" step="any" required></label><button type="submit">Save alert</button></form><p id="alertMsg" class="status" role="status"></p><div id="alertList"></div></div>
+    </section>
+  </div>
+</main>
+<datalist id="instruments"></datalist>
+<footer><b>ASFX Terminal</b><a href="/billing">Credits &amp; billing</a><span>Research only. Crypto uses exchange quotes; futures, indices and FX may differ from your broker. Simulated fills are not executions.</span></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
