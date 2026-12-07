@@ -12,3 +12,7 @@ main{padding-block:22px 30px}.desk-head{justify-content:space-between;gap:20px;m
 .billing-mobile{display:none}@media(max-width:760px){.billing-mobile{display:inline-block;margin-right:10px;color:var(--accent);font-size:13px;text-decoration:none}}
 .demo-notice{padding:9px clamp(16px,2.5vw,44px);border-bottom:1px solid #62502c;background:#2a241a;color:#ead5a6;text-align:center;font-size:12px;line-height:1.5}
 .demo-notice strong{color:#ffe6b4}
+@supports(padding:env(safe-area-inset-top)){
+  .masthead{padding-top:env(safe-area-inset-top)}
+  footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}

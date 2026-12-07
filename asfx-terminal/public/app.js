@@ -1,4 +1,5 @@
 // ASFX Terminal frontend — vanilla JS, no build step.
+import { apiUrl } from './api-client.js';
 const $ = (s) => document.querySelector(s);
 const state = {
   symbol: 'XAUUSD', tf: '15m', candles: [], quote: null, signals: [],
@@ -13,7 +14,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const marks = { XAUUSD:['Au','commodity','Metals · futures proxy'], XAGUSD:['Ag','commodity','Metals · futures proxy'], NAS100:['NQ','index','Index · futures proxy'], US30:['DJ','index','Cash index'], USOIL:['CL','commodity','Energy · futures proxy'], EURUSD:['€','currency','Foreign exchange'], GBPUSD:['£','currency','Foreign exchange'], USDJPY:['¥','currency','Foreign exchange'], BTCUSD:['₿','crypto','Crypto · USDT market'], ETHUSD:['Ξ','crypto','Crypto · USDT market'] };
 function elapsed(sec) { const s=Math.max(0,Math.floor(sec)); return !Number.isFinite(s)?'age unknown':s<60?`${s}s old`:s<3600?`${Math.floor(s/60)}m old`:s<86400?`${Math.floor(s/3600)}h old`:`${Math.floor(s/86400)}d old`; }
 async function api(path, opts = {}) {
-  const r = await fetch(path, {
+  const r = await fetch(apiUrl(path), {
     ...opts,
     headers: { 'Content-Type': 'application/json', ...(state.token ? { Authorization: `Bearer ${state.token}` } : {}), ...(opts.headers || {}) },
   });

@@ -91,3 +91,7 @@ db/schema.sql            Optional database design for a Supabase/Postgres port
 ## Hosted demo preview
 
 The Vercel adapter in `api/[...path].js` exposes the existing API, while the `public/` directory supplies the static UI. Set the Vercel project root to `asfx-terminal`, run `npm test` as the build command, and set `BILLING_MODE=demo` plus `DB_PATH=/tmp/asfx-demo/db.json` for preview deployments. Vercel's `/tmp` storage is temporary and instance-local; accounts, journals and demo credits can reset or differ between instances. The preview is for demonstration only—do not enter real passwords or private trading records. It is not a production deployment.
+
+## Mobile/app readiness
+
+The responsive site now has installable PWA metadata, a static-only offline shell, and a configurable API origin. See [`docs/app-readiness.md`](docs/app-readiness.md) for the native-app roadmap and production prerequisites. No native app, signing setup, or production persistence is included in this release.

@@ -1,4 +1,5 @@
 // Dedicated billing desk; shares the terminal's session, not its chart refresh loop.
+import { apiUrl } from './api-client.js';
 const $=s=>document.querySelector(s), el=id=>document.getElementById(id);
 const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('en-ZA',{style:'currency',currency:'ZAR',minimumFractionDigits:0,maximumFractionDigits:2}).format(n/100);
@@ -9,7 +10,7 @@ let callback=new URLSearchParams(location.search).get('reference');if(!/^ASFX-[a
 function saveToken(t){token=t;epoch++;try{if(t)localStorage.setItem('asfx_token',t);else localStorage.removeItem('asfx_token');}catch{}}
 function message(id,text='',error=false){const n=el(id);n.textContent=text;n.classList.toggle('error',error);if(id==='notice')n.hidden=!text;}
 async function request(path,body=undefined,download=false){
-  const r=await fetch(path,{method:body===undefined?'GET':'POST',cache:'no-store',headers:{...(body!==undefined?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+  const r=await fetch(apiUrl(path),{method:body===undefined?'GET':'POST',cache:'no-store',headers:{...(body!==undefined?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});
   if(!r.ok){let e={};try{e=await r.json();}catch{}const err=new Error(e.error||`Request failed (${r.status})`);err.status=r.status;throw err;}
   return download?r.blob():r.json();
 }
